@@ -3,9 +3,9 @@
 solar-follower is a source-available house energy optimizer for homes with solar panels and a home
 battery. It is free for noncommercial use, and selling it or any other commercial use needs a written
 licence (see "Licence" and "Commercial licences" below). It follows the house load with the battery outside the peak and holds charge for the
-peak. Pomcube is the first supported system, and drivers for other systems are welcome.
+peak. Pomcube is the first supported solar battery system, and drivers for other systems are encouraged to be submitted.
 
-The programs talk to the battery through a device driver. The Pomcube driver talks to the battery
+The programs talk to the battery through a device driver. The solar battery system driver talks to the battery
 directly over your local network, so it needs no vendor account, no vendor cloud and no internet
 connection to read the battery or to control it. A driver for another battery or inverter plugs into
 the same interface, and `docs/DRIVERS.md` explains how to write one.
