@@ -1,0 +1,17 @@
+[Unit]
+Description=solar-follower daily digest (battery and climate evidence, auto-tune log, HVAC cost, health) -> ntfy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+ExecStart=/usr/bin/python3 -m solar_follower.report.daily --db __DB__ --rate __REPO__/config/rateplan.json --climate-policy __REPO__/config/climate_policy.json --battery-policy __REPO__/config/policy.json --notify-config __REPO__/config/notify.json
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__ __REPO__/config

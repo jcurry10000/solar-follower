@@ -1,0 +1,49 @@
+# evcc config template for a Pomcube battery.
+# Starting point only: edit the absolute paths (replace /path/to/solar-follower with the
+# directory you cloned this repository into), then `cp evcc.dist.yaml evcc.yaml`.
+# Wires evcc's custom battery meter to evcc/pomcube_adapter.py, which talks to the unit
+# over the LAN. Validate the wiring offline first with the --sim variant below.
+#
+# Docs: https://docs.evcc.io/docs/devices/meters (custom meter + script plugin)
+
+network:
+  schema: http
+  host: 127.0.0.1
+  port: 7070
+
+log: info
+
+# ---------------------------------------------------------------- meters
+meters:
+  - name: pomcube_battery
+    type: custom
+    # ---- reads: each runs the adapter and consumes one number from stdout ----
+    soc:
+      source: script
+      cmd: /usr/bin/python3 /path/to/solar-follower/evcc/pomcube_adapter.py get soc
+      timeout: 20s
+    power:
+      source: script
+      # evcc battery power: positive = discharging, negative = charging (matches adapter).
+      cmd: /usr/bin/python3 /path/to/solar-follower/evcc/pomcube_adapter.py get power
+      timeout: 20s
+    # ---- write: evcc battery mode (1 normal, 2 hold, 3 charge) ----
+    # Gated by SOLAR_FOLLOWER_ALLOW_WRITES=1 in the adapter's environment; without it this is a no-op.
+    batterymode:
+      source: script
+      cmd: /usr/bin/python3 /path/to/solar-follower/evcc/pomcube_adapter.py set mode ${batteryMode}
+      timeout: 20s
+
+# ---------------------------------------------------------------- site
+site:
+  title: Home
+  meters:
+    battery:
+      - pomcube_battery
+
+# --- OFFLINE WIRING CHECK -------------------------------------------------------
+# Before trusting the live path, confirm evcc can parse the script output by
+# swapping the read cmds to the simulator (no network, no device):
+#   .../pomcube_adapter.py get soc --sim
+#   .../pomcube_adapter.py get power --sim
+# Then run:  evcc -c evcc.yaml

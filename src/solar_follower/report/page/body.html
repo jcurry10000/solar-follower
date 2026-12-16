@@ -1,0 +1,174 @@
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Pomcube &middot; shadow-mode evidence</p>
+  <h1 style="margin-top:14px">Four ways to run the battery</h1>
+  <p class="lede" style="margin-top:16px">
+    What the meter actually recorded, and what four candidate control policies would have
+    cost on the same days. Same real load and solar for all of them &mdash; only the battery's
+    behaviour, and therefore the bill, differs.
+  </p>
+  <div class="meta">
+    <span>GENERATED <b id="m-gen"></b></span>
+    <span>TARIFF <b id="m-tariff"></b></span>
+    <span>PEAK <b id="m-peak"></b></span>
+    <span>BILLING CYCLE <b id="m-cycle"></b></span>
+    <span>MODE <b>SHADOW &mdash; no writes to the battery</b></span>
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-bar"></div>
+    <div class="verdict-in">
+      <p class="h">Actual is the reference. Everything else is a proposal.</p>
+      <p class="note">
+        <b>Actual</b> is not a simulation: its state of charge is what the pack reported and
+        its cost comes from the logged grid meter. The other four are counterfactuals replayed
+        against the same logged load and solar &mdash; including <b>Self-consume</b>, which
+        is a simulated strategy only and is never run on the real pack. The battery
+        carries its charge across every midnight in all of them; nothing is reset.
+      </p>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <span class="k">Actual, measured</span>
+      <span class="v" id="k-actual"></span>
+      <span class="s" id="k-actual-sub"></span>
+    </div>
+    <div class="kpi">
+      <span class="k">Best candidate</span>
+      <span class="v" id="k-best"></span>
+      <span class="s" id="k-best-sub"></span>
+    </div>
+    <div class="kpi">
+      <span class="k">Difference</span>
+      <span class="v" id="k-save"></span>
+      <span class="s" id="k-save-sub"></span>
+    </div>
+    <div class="kpi">
+      <span class="k">Seeded from real SoC</span>
+      <span class="v" id="k-seed"></span>
+      <span class="s">read from the pack once, at the start of the run</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="sechead">
+    <p class="eyebrow">The whole run, continuously</p>
+    <h2>Bill accumulating, and where the charge sat</h2>
+    <p class="note">
+      Top panel: the bill running up across the block. Bottom: state of charge. Neither
+      resets at midnight &mdash; the vertical rules are just day markers, and each strategy
+      begins a day exactly where it finished the last. The shaded wedge is the gap between
+      Actual and the cheapest candidate. Watch the lower panel: the real pack (heavy line)
+      shows how far the stock unit lets the charge move, while the candidates that save money
+      are the ones that cycle the pack more.
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span class="t">Cumulative bill &amp; state of charge</span>
+      <div class="tabs" id="blocktabs" role="tablist" aria-label="Select a run"></div>
+    </div>
+    <div class="card-body">
+      <div class="legend" style="padding:0 8px 10px">
+        <span class="lg"><i style="background:var(--s-actual);height:4px"></i><b>Actual</b> &mdash; measured, not simulated</span>
+        <span class="lg"><i style="background:var(--s-self)"></i>Self-consume</span>
+        <span class="lg"><i style="background:var(--s-plan)"></i>Planner</span>
+        <span class="lg"><i style="background:var(--s-rule)"></i>Rule</span>
+        <span class="lg"><i style="background:var(--s-lp)"></i>LP</span>
+        <span class="lg"><i style="background:var(--peak-line)"></i>peak window</span>
+      </div>
+      <div class="chart-wrap" id="heroWrap">
+        <svg class="chart" id="hero" viewBox="0 0 1000 500" role="img" aria-label="Cumulative bill and state of charge for the measured system and four candidate policies"></svg>
+        <div class="tip" id="heroTip"></div>
+      </div>
+      <p class="note mono" style="padding:2px 8px 8px; font-size:11px; color:var(--ink-3)">
+        Cumulative panel shows energy charges only; fixed daily charges are identical under
+        every policy. The period table below adds them back for a full bill.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead">
+    <p class="eyebrow">Roll it up</p>
+    <h2>By day, by week, by billing month</h2>
+    <p class="note">
+      The same priced intervals summed three ways. The billing month follows the billing cycle
+      start day given with --cycle-day, not the calendar month, so a period here lines up with
+      a bill you can hold in your hand. These totals include the fixed daily charge and the
+      prorated program credit, so they are full bills rather than energy alone.
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span class="t">Full bill by period</span>
+      <div class="tabs" id="periodtabs" role="tablist" aria-label="Aggregation period">
+        <button class="tab" type="button" role="tab" data-period="day" aria-selected="true">Day</button>
+        <button class="tab" type="button" role="tab" data-period="week" aria-selected="false">Week</button>
+        <button class="tab" type="button" role="tab" data-period="billing_month" aria-selected="false">Billing month</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-wrap" id="barsWrap">
+        <svg class="chart" id="bars" viewBox="0 0 1000 340" role="img" aria-label="Full bill by period for each policy"></svg>
+        <div class="tip" id="barsTip"></div>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table id="dayTable"><thead></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">
+    When only a few days have been logged, the week and billing-month views hold one
+    bucket each. They fill in as the logger accumulates history. The billing-month view is
+    aligned to the billing cycle day shown in the header.
+  </p>
+</section>
+
+<section>
+  <div class="sechead">
+    <p class="eyebrow">Data quality</p>
+    <h2>What the logger actually captured</h2>
+    <p class="note">
+      Every number here rests on logged samples, so coverage is the limiting factor. Missing
+      samples, for example from two programs contending for the unit's UDP port, show up here
+      as hours with a low success rate. The peak window matters most, because that is where
+      the policies differ most.
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-head"><span class="t">Logger success by hour of day</span></div>
+    <div class="card-body">
+      <div class="chart-wrap" id="hrWrap">
+        <svg class="chart" id="hrs" viewBox="0 0 1000 300" role="img" aria-label="Logger poll success rate by hour of day"></svg>
+        <div class="tip" id="hrsTip"></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:24px">
+    <p class="eyebrow">Known limits</p>
+    <p class="note">
+      A logger outage ends a run rather than being bridged &mdash; state of charge is never carried
+      across a gap where the battery's real behaviour is unknown, which is why there is more
+      than one run above. The battery model itself is still unvalidated: nothing accounts for
+      standby or self-discharge, which slightly flatters any policy that parks the pack full
+      for days. And the LP's numbers are not yet a verdict on the LP &mdash; it is being replayed
+      open-loop rather than re-solved each step, which is the next piece of work.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>
+    Generated by <span class="mono">solar_follower.report.strategy_viz</span>, which drives the same
+    simulator as the nightly tournament, so the charts and the scored evidence cannot disagree.
+    Regenerate with <span class="mono">python3 -m solar_follower.report.strategy_viz --out viz.json</span>.
+  </p>
+</footer>
+
+</div>

@@ -1,0 +1,24 @@
+{
+  "_comment": "Optional input for python3 -m solar_follower.common.urdb_plan. The OpenEI database supplies the plan's time windows and energy prices; this file supplies what the database does not: fixed charges, taxes, export credit and an optional generation overlay. Copy it to config/rateplan.overrides.json and replace every number with figures from your own bill. The numbers here are made up.",
+  "name": "EXAMPLE-TOU",
+  "fixed_daily": 0.3,
+  "nbc_per_kwh": 0.02,
+  "tax_frac": 0.08,
+  "monthly_credit": 0.0,
+  "nem": {
+    "version": "net_billing",
+    "name": "example export credit"
+  },
+  "export_credit_blended": 0.05,
+  "generation_overlay": {
+    "_comment": "Only for customers whose generation is billed by a separate supplier (for example a community choice aggregator). The amounts are added to the utility's price for each window label. Delete this whole key if your bill has a single energy rate.",
+    "by_label": {
+      "on-peak": {
+        "weekday": 0.1,
+        "weekend": 0.05
+      },
+      "mid-peak": 0.05,
+      "off-peak": 0.02
+    }
+  }
+}

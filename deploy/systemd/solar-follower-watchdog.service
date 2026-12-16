@@ -1,0 +1,17 @@
+[Unit]
+Description=solar-follower watchdog (read-only: pages if the unit leaves Self Sufficiency or the array idles at full charge) -> ntfy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+ExecStart=/usr/bin/python3 -m solar_follower.report.watchdog --db __DB__ --notify-config __REPO__/config/notify.json --state __DATA__/watchdog_alerts.json
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__

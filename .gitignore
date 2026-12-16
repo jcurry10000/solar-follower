@@ -1,0 +1,52 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*token*.json
+!config/*.example.json
+
+# Local configuration: only the *.example.json files are tracked
+config/*.json
+!config/*.example.json
+config/.urdb_bulk_cache.json.gz
+
+# Run-time data, captures and exports
+state/
+data/
+pomcube-data/
+captures/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.csv
+*.pdf
+*.PDF
+*.pcap
+*.pcapng
+*.log
+
+# Per-device write rate-limit state and the HomeKit pairing state
+*_ratelimit.json
+homekit/*.state
+deploy/ha-config/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Stray archives and editor files
+*.tar
+*.tar.gz
+*.zip
+*:Zone.Identifier
+.vscode/
+.idea/

@@ -1,0 +1,6682 @@
+{
+ "count": 59344,
+ "sha256": "cc6049a9dc1b949fea01c05b1e347d445be13e1af2a03686957812caa6b0784b",
+ "sample": [
+  [
+   "decide",
+   "2027-01-12T00:00:00",
+   0,
+   0,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T00:00:00",
+   1,
+   1,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T00:00:00",
+   2,
+   3,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T00:00:00",
+   3,
+   4,
+   3,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T06:00:00",
+   1,
+   1,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T06:00:00",
+   2,
+   2,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 80% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "800"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "800"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T06:00:00",
+   3,
+   4,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T12:00:00",
+   1,
+   1,
+   0,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T12:00:00",
+   2,
+   2,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T12:00:00",
+   3,
+   4,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T14:00:00",
+   1,
+   0,
+   3,
+   30.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 92% before peak (PV insufficient; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": "2027-01-12T17:00:00",
+    "topup_target_pct": 92.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T14:00:00",
+   2,
+   2,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T14:00:00",
+   3,
+   4,
+   0,
+   0.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 98% before peak (manual override for today; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "980"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "980"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": "2027-01-12T17:00:00",
+    "topup_target_pct": 98.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T15:00:00",
+   1,
+   0,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T15:00:00",
+   2,
+   2,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 80% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "800"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "800"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T15:00:00",
+   3,
+   3,
+   3,
+   0.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 57% before peak (the peak is forecast to need 6.0 kWh over a 30% floor; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "570"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "570"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": "2027-01-12T17:00:00",
+    "topup_target_pct": 57.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T16:00:00",
+   1,
+   0,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T16:00:00",
+   2,
+   1,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T16:00:00",
+   3,
+   3,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T16:40:00",
+   1,
+   0,
+   0,
+   30.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 92% before peak (PV insufficient; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": "2027-01-12T17:00:00",
+    "topup_target_pct": 92.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T16:40:00",
+   2,
+   1,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T16:40:00",
+   3,
+   3,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T17:00:00",
+   0,
+   4,
+   3,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 44%, no grid charge [HVAC grid-backstop@20%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "444"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "444"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T17:00:00",
+   2,
+   1,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T17:00:00",
+   3,
+   3,
+   0,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T18:30:00",
+   0,
+   4,
+   2,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 30%, no grid charge [HVAC grid-backstop@20%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T18:30:00",
+   2,
+   1,
+   0,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 40%, no grid charge [HVAC grid-backstop@20%; low-solar reserve@40%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "400"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "400"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T18:30:00",
+   3,
+   2,
+   3,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 44%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "444"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "444"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T19:59:00",
+   0,
+   4,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T19:59:00",
+   2,
+   0,
+   3,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 44%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "444"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "444"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T19:59:00",
+   3,
+   2,
+   2,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T20:00:00",
+   0,
+   4,
+   0,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T20:00:00",
+   2,
+   0,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T20:00:00",
+   3,
+   2,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T23:00:00",
+   0,
+   3,
+   3,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T23:00:00",
+   2,
+   0,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-12T23:00:00",
+   3,
+   2,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 20% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T00:00:00",
+   0,
+   3,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T00:00:00",
+   2,
+   0,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T00:00:00",
+   3,
+   1,
+   3,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T06:00:00",
+   0,
+   3,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T06:00:00",
+   1,
+   4,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T06:00:00",
+   3,
+   1,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T12:00:00",
+   0,
+   3,
+   0,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T12:00:00",
+   1,
+   4,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T12:00:00",
+   3,
+   1,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T14:00:00",
+   0,
+   2,
+   3,
+   30.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 95% before peak (PV insufficient; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "950"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "950"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": "2027-01-16T17:00:00",
+    "topup_target_pct": 95.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T14:00:00",
+   1,
+   4,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T14:00:00",
+   3,
+   1,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T15:00:00",
+   0,
+   2,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T15:00:00",
+   1,
+   4,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T15:00:00",
+   3,
+   0,
+   3,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T16:00:00",
+   0,
+   2,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T16:00:00",
+   1,
+   3,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T16:00:00",
+   3,
+   0,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T16:40:00",
+   0,
+   2,
+   0,
+   30.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 95% before peak (PV insufficient; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "950"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "950"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": "2027-01-16T17:00:00",
+    "topup_target_pct": 95.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T16:40:00",
+   1,
+   3,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T16:40:00",
+   3,
+   0,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T17:00:00",
+   0,
+   1,
+   3,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 54%, no grid charge [HVAC grid-backstop@20%; low-solar reserve@54%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "544"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "544"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T17:00:00",
+   1,
+   3,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T17:00:00",
+   3,
+   0,
+   0,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T18:30:00",
+   0,
+   1,
+   2,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 40%, no grid charge [HVAC grid-backstop@20%; low-solar reserve@40%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "400"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "400"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T18:30:00",
+   1,
+   3,
+   0,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 33%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "333"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "333"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T18:30:00",
+   2,
+   4,
+   3,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 44%, no grid charge [HVAC grid-backstop@20%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "444"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "444"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T19:59:00",
+   0,
+   1,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T19:59:00",
+   1,
+   2,
+   3,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 44%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "444"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "444"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T19:59:00",
+   2,
+   4,
+   2,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [winter]): battery-first to 30%, no grid charge [HVAC grid-backstop@20%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T20:00:00",
+   0,
+   1,
+   0,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T20:00:00",
+   1,
+   2,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T20:00:00",
+   2,
+   4,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T23:00:00",
+   0,
+   0,
+   3,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T23:00:00",
+   1,
+   2,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-01-16T23:00:00",
+   2,
+   4,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T00:00:00",
+   0,
+   0,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T00:00:00",
+   1,
+   2,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 80% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "800"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "800"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T00:00:00",
+   2,
+   3,
+   3,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T06:00:00",
+   0,
+   0,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T06:00:00",
+   1,
+   1,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T06:00:00",
+   2,
+   3,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T12:00:00",
+   0,
+   0,
+   0,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T12:00:00",
+   1,
+   1,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T12:00:00",
+   2,
+   3,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T12:00:00",
+   3,
+   4,
+   3,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T14:00:00",
+   1,
+   1,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T14:00:00",
+   2,
+   3,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T14:00:00",
+   3,
+   4,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T15:00:00",
+   1,
+   1,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T15:00:00",
+   2,
+   2,
+   3,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 30% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T15:00:00",
+   3,
+   4,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T16:00:00",
+   1,
+   0,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T16:00:00",
+   2,
+   2,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T16:00:00",
+   3,
+   4,
+   0,
+   30.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 98% before peak (manual override for today; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "980"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "980"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": "2027-07-13T17:00:00",
+    "topup_target_pct": 98.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T16:40:00",
+   1,
+   0,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T16:40:00",
+   2,
+   2,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T16:40:00",
+   3,
+   3,
+   3,
+   30.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 57% before peak (the peak is forecast to need 6.0 kWh over a 30% floor; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "570"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "570"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": "2027-07-13T17:00:00",
+    "topup_target_pct": 57.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T17:00:00",
+   1,
+   0,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T17:00:00",
+   2,
+   2,
+   0,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T17:00:00",
+   3,
+   3,
+   2,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T18:30:00",
+   1,
+   0,
+   0,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 33%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "333"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "333"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T18:30:00",
+   2,
+   1,
+   3,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 54%, no grid charge [HVAC grid-backstop@20%; low-solar reserve@54%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "544"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "544"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T18:30:00",
+   3,
+   3,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T19:59:00",
+   0,
+   4,
+   3,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 44%, no grid charge [HVAC grid-backstop@20%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "444"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "444"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T19:59:00",
+   2,
+   1,
+   2,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 40%, no grid charge [HVAC grid-backstop@20%; low-solar reserve@40%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "400"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "400"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T19:59:00",
+   3,
+   3,
+   0,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T20:00:00",
+   0,
+   4,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T20:00:00",
+   2,
+   1,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T20:00:00",
+   3,
+   2,
+   3,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 30% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T23:00:00",
+   0,
+   4,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T23:00:00",
+   2,
+   1,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-13T23:00:00",
+   3,
+   2,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T00:00:00",
+   0,
+   4,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T00:00:00",
+   2,
+   0,
+   3,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T00:00:00",
+   3,
+   2,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T06:00:00",
+   0,
+   3,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T06:00:00",
+   2,
+   0,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T06:00:00",
+   3,
+   2,
+   0,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 30% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T12:00:00",
+   0,
+   3,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T12:00:00",
+   2,
+   0,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T12:00:00",
+   3,
+   1,
+   3,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T14:00:00",
+   0,
+   3,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T14:00:00",
+   2,
+   0,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T14:00:00",
+   3,
+   1,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T15:00:00",
+   0,
+   3,
+   0,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T15:00:00",
+   1,
+   4,
+   3,
+   0.0,
+   "PREPEAK_TOPUP",
+   "PRE-PEAK TOP-UP: grid-charge to 98% before peak (manual override for today; latched until reached or 10 min before peak)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "980"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "980"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": "2027-07-17T17:00:00",
+    "topup_target_pct": 98.0,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T15:00:00",
+   3,
+   1,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T16:00:00",
+   0,
+   2,
+   3,
+   80.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: EV charging 7000 W from grid; battery held at 80% (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "800"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "800"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T16:00:00",
+   1,
+   4,
+   2,
+   0.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T16:00:00",
+   3,
+   1,
+   0,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T16:40:00",
+   0,
+   2,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T16:40:00",
+   1,
+   4,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T16:40:00",
+   3,
+   0,
+   3,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "200"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T17:00:00",
+   0,
+   2,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T17:00:00",
+   1,
+   4,
+   0,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 33%, no grid charge [HVAC grid-backstop@16%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "333"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "161"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "191"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "333"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T17:00:00",
+   3,
+   0,
+   2,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T18:30:00",
+   0,
+   2,
+   0,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T18:30:00",
+   1,
+   3,
+   3,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 44%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "444"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "444"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T18:30:00",
+   3,
+   0,
+   1,
+   30.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T19:59:00",
+   0,
+   1,
+   3,
+   80.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 54%, no grid charge [HVAC grid-backstop@20%; low-solar reserve@54%]",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "544"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "200"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "230"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "544"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T19:59:00",
+   1,
+   3,
+   2,
+   0.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 33%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "333"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "333"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T19:59:00",
+   3,
+   0,
+   0,
+   30.0,
+   "PEAK",
+   "PEAK (EXAMPLE-TOU [summer]): battery-first to 30%, no grid charge",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T20:00:00",
+   0,
+   1,
+   2,
+   80.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T20:00:00",
+   1,
+   3,
+   1,
+   0.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T20:00:00",
+   2,
+   4,
+   3,
+   30.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "150"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "180"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "300"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "300"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": 44.4,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T23:00:00",
+   0,
+   1,
+   1,
+   80.0,
+   "FILL_NOW",
+   "FILL (now): grid-charge to 92% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T23:00:00",
+   1,
+   3,
+   0,
+   0.0,
+   "OFFPEAK_SOLAR",
+   "OFF-PEAK: self-consumption, wait for PV (no grid charge)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "111"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "141"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "275"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "275"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ],
+   {
+    "fill_active": false,
+    "fill_mode": "now",
+    "fill_target_pct": 95.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "decide",
+   "2027-07-17T23:00:00",
+   2,
+   4,
+   2,
+   30.0,
+   "FILL_OFFPEAK",
+   "FILL (off-peak): grid-charge to 88% then auto-stop",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "lp",
+   0,
+   "GRID-CHARGE",
+   100.0,
+   null,
+   "LP GRID-CHARGE toward 95% this bucket",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "950"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "950"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ]
+  ],
+  [
+   "lp",
+   1,
+   "GRID-CHARGE",
+   30.0,
+   25.0,
+   "LP GRID-CHARGE toward 92% this bucket",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "LowBatterySoc",
+     "125"
+    ]
+   ]
+  ],
+  [
+   "fill",
+   1,
+   66.6,
+   false,
+   "FILL (offpeak): grid-charge to 88%",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "880"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "880"
+    ],
+    [
+     "FillUp",
+     "1"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "offpeak",
+    "fill_target_pct": 88.0,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "fill",
+   2,
+   20.0,
+   true,
+   "FILL (now): grid-charge to 92%",
+   [
+    [
+     "ACDCForceCHGEN",
+     "1"
+    ],
+    [
+     "ForceGridCHG_SOC",
+     "920"
+    ],
+    [
+     "ForceGridStopCHG_SOC",
+     "920"
+    ],
+    [
+     "FillUp",
+     "1"
+    ]
+   ],
+   {
+    "fill_active": true,
+    "fill_mode": "now",
+    "fill_target_pct": 92.5,
+    "peak_floor_override_pct": null,
+    "topup_peak": null,
+    "topup_target_pct": null,
+    "topup_done_peak": null
+   }
+  ],
+  [
+   "lp",
+   3,
+   "OTHER",
+   50.0,
+   3.3,
+   "LP HOLD at 50% (grid serves load; PV still soaks in)",
+   [
+    [
+     "ACDCForceCHGEN",
+     "0"
+    ],
+    [
+     "ACDCStopCHGSOC",
+     "200"
+    ],
+    [
+     "OnGridLoadDSGSOC",
+     "1000"
+    ],
+    [
+     "OnGridLoadStopDSGSOC",
+     "500"
+    ],
+    [
+     "LowBatterySoc",
+     "200"
+    ]
+   ]
+  ]
+ ]
+}

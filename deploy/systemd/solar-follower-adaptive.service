@@ -1,0 +1,36 @@
+[Unit]
+Description=solar-follower adaptive controller (SHADOW as shipped: decides and logs, writes nothing)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+# AS SHIPPED THIS UNIT NEVER WRITES TO THE BATTERY. Every switch below is off or in shadow
+# mode. Run it like this for at least a week, read what it logs, and only then go live
+# one switch at a time (see docs/HOWTO-SETUP.md):
+#   --live             apply the selected strategy's configuration decisions, clamped by the
+#                      reserve floor and the write rate limit
+#   --prepos live      cover a compressor start with a timer slot during the peak window
+#   --follow live      hold one continuous timer slot under the house baseline off-peak
+#   --follow-burst live  give the live follower the burst options (shadow runs them beside it)
+#   --mode-guard live  restore the Self Sufficiency mode when the unit reads back another mode
+# A switch left in shadow mode decides and logs but never sends anything. To go back to
+# observation after a live period, remove the flag and then write your previous values back,
+# because the unit keeps the last configuration that was written to it. The logger stores an
+# hourly copy of the unit's configuration in the config_snap table of the database in
+# __DATA__, and the first snapshot taken before you went live is the record to restore from.
+ExecStart=/usr/bin/python3 -m solar_follower.adaptive.controller --db __DB__ --state __DATA__/bridge_state.json --rate __REPO__/config/rateplan.json --policy __REPO__/config/policy.json --strategy rule --interval 300 --prepos shadow --follow shadow --follow-burst off --mode-guard shadow
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__
+
+[Install]
+WantedBy=multi-user.target

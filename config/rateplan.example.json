@@ -1,0 +1,98 @@
+{
+  "_comment": "A made-up time-of-use plan named EXAMPLE-TOU with a weekday-only peak. It does not describe any real utility's tariff. Copy it to config/rateplan.json and replace every number with the figures from your own plan and bill, or generate the file from the OpenEI rate database with python3 -m solar_follower.common.urdb_plan (see docs/HOWTO-SETUP.md). Prices are $ per kWh. Hours are local clock hours, 0 to 24. Fields starting with an underscore are notes and are ignored.",
+  "name": "EXAMPLE-TOU",
+  "currency": "USD",
+  "timezone": "UTC",
+  "fixed_daily": 0.3,
+  "_fixed_daily_note": "Daily fixed charge in dollars.",
+  "nbc_per_kwh": 0.02,
+  "_nbc_per_kwh_note": "Charges added to every imported kWh whatever the hour.",
+  "tax_frac": 0.08,
+  "monthly_credit": 0.0,
+  "nem": {
+    "version": "net_billing",
+    "name": "example export credit"
+  },
+  "export_credit_blended": 0.05,
+  "_export_credit_note": "Dollars credited per exported kWh when a window has no export_price of its own.",
+  "seasons": [
+    {
+      "name": "summer",
+      "from": "05-01",
+      "to": "10-31",
+      "_note": "from and to are MM-DD, inclusive. A season may wrap the year end.",
+      "windows": [
+        {
+          "start_h": 17,
+          "end_h": 20,
+          "days": "weekday",
+          "price": 0.5,
+          "label": "on-peak",
+          "peak": true,
+          "export_price": 0.05
+        },
+        {
+          "start_h": 0,
+          "end_h": 17,
+          "days": "weekday",
+          "price": 0.2,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.05
+        },
+        {
+          "start_h": 20,
+          "end_h": 24,
+          "days": "weekday",
+          "price": 0.2,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.05
+        },
+        {
+          "start_h": 0,
+          "end_h": 24,
+          "days": "weekend",
+          "price": 0.2,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.05
+        }
+      ]
+    },
+    {
+      "name": "winter",
+      "from": "11-01",
+      "to": "04-30",
+      "windows": [
+        {
+          "start_h": 17,
+          "end_h": 20,
+          "days": "all",
+          "price": 0.3,
+          "label": "on-peak",
+          "peak": true,
+          "export_price": 0.04
+        },
+        {
+          "start_h": 0,
+          "end_h": 17,
+          "days": "all",
+          "price": 0.15,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.04
+        },
+        {
+          "start_h": 20,
+          "end_h": 24,
+          "days": "all",
+          "price": 0.15,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.04
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=solar-follower ecobee collector (read-only web client login, no developer key -> SQLite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+ExecStart=/usr/bin/python3 -m solar_follower.logger.ecobee --db __DB__ --token __DATA__/ecobee_token.json --interval 300
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__
+
+[Install]
+WantedBy=multi-user.target

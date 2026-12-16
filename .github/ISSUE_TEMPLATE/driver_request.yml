@@ -1,0 +1,61 @@
+name: Driver request
+description: Ask for a driver for a battery or inverter that solar-follower does not support yet.
+title: "Driver request: "
+labels: ["driver-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form if you own a home battery or inverter and would like solar-follower to support it. You do not need to write code. This issue is public, so do not enter serial numbers, network addresses, keys, account names or any other identifier.
+  - type: input
+    id: system
+    attributes:
+      label: Brand and model of the system
+      description: Give the brand and model only. Do not give a serial number.
+      placeholder: "Example: Brand X, model Y 10 kWh"
+    validations:
+      required: true
+  - type: checkboxes
+    id: interfaces
+    attributes:
+      label: Local interfaces the system offers
+      description: Select every local interface that you know the system offers. A local interface is one that works on your own network without the vendor's cloud.
+      options:
+        - label: Modbus TCP
+        - label: A local HTTP API
+        - label: MQTT
+        - label: RS-485
+        - label: Other (describe it below)
+        - label: Unknown
+  - type: textarea
+    id: documentation
+    attributes:
+      label: Links to public documentation of that interface
+      description: Paste links to documentation that anyone can read. Do not paste documents that the vendor gives only to customers or installers.
+    validations:
+      required: false
+  - type: dropdown
+    id: can_test
+    attributes:
+      label: Can you test a driver on your own system?
+      options:
+        - "Yes, and I can run the software in shadow mode for at least a week"
+        - "Yes, but only for read-only status"
+        - "No"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Describe anything else that helps, such as what you would like the controller to do with the system.
+    validations:
+      required: false
+  - type: checkboxes
+    id: no_identifiers
+    attributes:
+      label: Confirmation
+      options:
+        - label: This report contains no serial numbers, addresses, keys or other identifiers.
+          required: true

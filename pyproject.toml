@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solar-follower"
+version = "0.2.0"
+description = "A source-available house energy optimizer for solar and home batteries, with a driver for Pomcube units"
+readme = "README.md"
+license = { file = "LICENSE.md" }
+requires-python = ">=3.10"
+classifiers = ["License :: Other/Proprietary License"]
+dependencies = []
+
+[project.optional-dependencies]
+# The local protocol client, the logger and the rule-based controller use only the standard
+# library. These extras add the optional parts.
+lp = ["numpy", "scipy"]                # the linear-programming dispatcher (solar_follower.adaptive.dispatch)
+ecobee = ["requests"]                  # solar_follower.logger.ecobee, the thermostat collector
+ui = ["paho-mqtt", "HAP-python"]       # homeassistant/ and homekit/
+ev = ["tinytuya", "qrcode", "tuya-device-sharing-sdk"]          # solar_follower.ev and tools/tuya_localkey_qr.py (a Tuya-based charger)
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["solar_follower*"]
+
+[tool.setuptools.package-data]
+"solar_follower.report" = ["page/*"]
+
+[project.scripts]
+pomcube-status            = "solar_follower.drivers.pomcube.protocol:main"
+solar-follower-logger     = "solar_follower.logger.battery:main"
+solar-follower-weather    = "solar_follower.logger.weather:main"
+solar-follower-ecobee     = "solar_follower.logger.ecobee:main"
+solar-follower-controller = "solar_follower.adaptive.controller:main"
+solar-follower-engine     = "solar_follower.adaptive.engine:main"
+solar-follower-climate    = "solar_follower.climate.controller:main"
+solar-follower-ev         = "solar_follower.ev.controller:main"
+solar-follower-watchdog   = "solar_follower.report.watchdog:main"
+solar-follower-report     = "solar_follower.report.daily:main"

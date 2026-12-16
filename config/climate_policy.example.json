@@ -1,0 +1,35 @@
+{
+  "_comment": "Copy to config/climate_policy.json and edit. Loaded via solar_follower.climate.policy.load_policy(). Only keys you include override defaults -- see ClimatePolicy for full docs.",
+
+  "hvac_mode": "cool",
+
+  "_comfort_bands": "occupied_* = target while >=1 room is occupied. unoccupied_* = eco setback once NO room anywhere is occupied. deep_setback_* kicks in after long_absence_min with zero occupancy anywhere.",
+  "occupied_cool_f": 74.0,
+  "occupied_heat_f": 68.0,
+  "unoccupied_cool_f": 80.0,
+  "unoccupied_heat_f": 62.0,
+  "long_absence_min": 120.0,
+  "deep_setback_cool_f": 85.0,
+  "deep_setback_heat_f": 55.0,
+
+  "_safety_rails": "Apply even during the deepest eco setback (pipes / pets / electronics). Never overridden.",
+  "safety_floor_f": 45.0,
+  "safety_ceiling_f": 90.0,
+
+  "_room_reconciliation": "priority_rooms (by sensor `name`) win outright if occupied, checked in listed order -- e.g. put the primary bedroom ahead of a guest room. Otherwise cooling uses the WARMEST occupied room, heating the COLDEST.",
+  "priority_rooms": [],
+  "occupancy_stale_min": 45.0,
+
+  "_anti_thrash": "Suppress a re-hold unless the new target drifts >= deadband_f, and never re-issue more often than min_hold_interval_min (engine-level suppression; the caller/scheduler still enforces the interval).",
+  "deadband_f": 1.0,
+  "min_hold_interval_min": 15.0,
+
+  "_firmware_coexistence": "default_hold_type='nextTransition' self-heals to ecobee's own schedule if this process dies -- see solar_follower.logger.ecobee.set_hold docstring. human_override_backoff_min is how long we stand down after detecting a hold WE didn't write (someone touched the thermostat).",
+  "default_hold_type": "nextTransition",
+  "human_override_backoff_min": 90.0,
+
+  "_energy_coupling": "Optional. Only fires if the site passes a populated EnergySignals (battery/solar) into decide() -- inert otherwise.",
+  "prepeak_precool_enabled": false,
+  "prepeak_precool_delta_f": 2.0,
+  "prepeak_precool_lead_min": 90.0
+}

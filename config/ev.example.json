@@ -1,0 +1,60 @@
+{
+  "_comment": "EV charger (Tuya-local) config. Copy to config/ev.json. The device identity and the local key live in the environment file (EV_TUYA_IP, EV_TUYA_ID, EV_TUYA_VERSION, EV_TUYA_KEY), never here. The data-point map below is the Tuya standard map for an EV charger (category qccdz, protocol 3.4) and was confirmed against one charger. Check it against the output of python3 -m solar_follower.ev.controller --dump before you use --live.",
+  "charger": {
+    "_dps": "Tuya data points: 1 total energy, 3 work state, 4 current limit in amperes (writable), 5 session energy, 6 packed volts, amperes and watts (pushed only while charging), 10 fault, 13 J1772 pilot (12v no car, 9v plugged in, 6v charging), 14 work mode, 18 enable switch, 23 firmware, 24 temperature. The meaning of data points 5 and 6 was not fully confirmed.",
+    "dps": {
+      "total_kwh": 1,
+      "work_state": 3,
+      "set_current": 4,
+      "session_kwh": 5,
+      "phase_a": 6,
+      "fault": 10,
+      "pilot": 13,
+      "work_mode": 14,
+      "switch": 18,
+      "firmware": 23,
+      "temperature": 24
+    },
+    "_scales": "Raw value to real value. total_kwh and session_kwh use 0.01, the Tuya standard. The temperature is in whole degrees Celsius.",
+    "scales": {
+      "voltage": 1.0,
+      "current": 1.0,
+      "power": 1.0,
+      "session_kwh": 0.01,
+      "total_kwh": 0.01,
+      "temperature": 1.0
+    },
+    "charging_states": [
+      "charger_charging",
+      "charging",
+      "300"
+    ],
+    "plugged_states": [
+      "charger_insert",
+      "charger_wait",
+      "charger_charging",
+      "charger_pause",
+      "charger_end",
+      "connect",
+      "insert"
+    ],
+    "timeout_s": 5
+  },
+  "policy": {
+    "_max_current": "What your circuit allows, in amperes. Set it from your breaker and wiring, not from the charger's own limit.",
+    "max_current_a": 32,
+    "min_current_a": 6,
+    "nominal_voltage_v": 240.0,
+    "current_step_a": 2,
+    "_peak": "During the peak window the car waits. peak_from_battery set to true would charge the car at peak whenever the home battery is above the start threshold, on the belief that the pack feeds it. If the charger is on the same panel as the rest of the house, that energy comes from the grid at the peak price, so keep it false unless your wiring feeds the charger from the battery.",
+    "peak_from_battery": false,
+    "peak_battery_start_soc_pct": 70.0,
+    "peak_battery_stop_soc_pct": 40.0,
+    "battery_max_discharge_w": 12500.0,
+    "battery_headroom_w": 2500.0,
+    "_offpeak": "'max' means full rate the moment the peak ends, with the battery asked to hold so that cheap grid energy and not the pack fills the car. 'solar_surplus' charges only from solar surplus and otherwise waits.",
+    "offpeak_mode": "max",
+    "surplus_start_w": 1500.0,
+    "surplus_stop_w": 300.0
+  }
+}

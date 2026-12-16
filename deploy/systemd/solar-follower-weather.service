@@ -1,0 +1,25 @@
+[Unit]
+Description=solar-follower exterior weather collector (Open-Meteo -> SQLite, no API key)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+# The location comes from POMCUBE_LAT and POMCUBE_LON (or POMCUBE_ZIP) in the environment
+# file in the repository root.
+EnvironmentFile=-__REPO__/.env
+ExecStart=/usr/bin/python3 -m solar_follower.logger.weather --db __DB__ --interval 900
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__
+
+[Install]
+WantedBy=multi-user.target

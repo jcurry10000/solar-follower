@@ -1,0 +1,44 @@
+name: Device behaviour report
+description: Report that your device answers differently from what the documentation says.
+title: "Device behaviour: "
+labels: ["device-behaviour"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form as described in the section "Reporting what your unit does" of CONTRIBUTING.md. This issue is public, so remove all identifiers from what you paste. The command `python3 -m solar_follower.drivers.pomcube.protocol status` masks identifiers by default, but read its output yourself before you paste it.
+  - type: input
+    id: device
+    attributes:
+      label: Device model and firmware version
+      description: Give the model and firmware version only. Do not give a serial number.
+    validations:
+      required: true
+  - type: textarea
+    id: differs
+    attributes:
+      label: Which fields or commands differ from the documentation
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Values that you observed, with identifiers removed
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: sent
+    attributes:
+      label: What you sent to the device
+      description: Give the command or request that you sent, with identifiers removed.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: no_identifiers
+    attributes:
+      label: Confirmation
+      options:
+        - label: This report contains no serial numbers, addresses, keys or other identifiers.
+          required: true

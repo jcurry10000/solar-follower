@@ -1,0 +1,351 @@
+<script>
+(function(){
+"use strict";
+const D = JSON.parse(document.getElementById("vizdata").textContent);
+const NS = "http://www.w3.org/2000/svg";
+
+/* ACTUAL is the reference, so it wears ink rather than a categorical hue and is drawn
+   heavier than the proposals. The four candidates take validated categorical slots. */
+const SERIES = [
+  {key:"actual",           label:"Actual",     css:"--s-actual", ref:true},
+  {key:"self_consumption", label:"Self-consume", css:"--s-self"},
+  {key:"planner",          label:"Planner",    css:"--s-plan"},
+  {key:"rule",             label:"Rule",       css:"--s-rule"},
+  {key:"lp",               label:"LP",         css:"--s-lp"}
+];
+const cvar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const money = v => (v<0?"−$":"$") + Math.abs(v).toFixed(2);
+const el = (t,a,p) => { const n=document.createElementNS(NS,t);
+  for(const k in (a||{})) n.setAttribute(k,a[k]);
+  if(p!=null) n.textContent=p; return n; };
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDay = s => { const [,m,d]=s.split("-"); return d.replace(/^0/,"")+" "+MON[+m-1]; };
+const hhmm = sec => String(Math.floor(sec/3600)).padStart(2,"0")+":"+String(Math.floor(sec%3600/60)).padStart(2,"0");
+
+/* pick the richest block as the default view */
+let block = D.blocks.slice().sort((a,b)=>b.n_samples-a.n_samples)[0];
+let period = "day";
+
+/* ---------------- header ---------------- */
+document.getElementById("m-gen").textContent = D.generated.replace("T"," ");
+document.getElementById("m-tariff").textContent = D.tariff.name;
+document.getElementById("m-peak").textContent = "$"+D.tariff.peak_price.toFixed(3)+"/kWh, peak window";
+(function(){
+  const d = D.billing_cycle_day || 1;
+  const ord = n => n + (["th","st","nd","rd"][(n%100>=11&&n%100<=13)?0:Math.min(n%10,4)%4] || "th");
+  document.getElementById("m-cycle").textContent =
+    d === 1 ? "1st → end of month" : ord(d) + " → " + ord(d-1);
+})();
+const PEAK_H = (D.tariff.peak_hours && D.tariff.peak_hours.length === 2) ? D.tariff.peak_hours : [17,20];
+
+function refreshHeader(){
+  const a = block.actual, s = block.strategies;
+  document.getElementById("k-actual").textContent = money(a.cost);
+  document.getElementById("k-actual-sub").textContent =
+    a.import_kwh.toFixed(0)+" kWh imported over "+block.days.length+" days";
+  const best = block.winner;
+  document.getElementById("k-best").textContent = SERIES.find(x=>x.key===best).label;
+  document.getElementById("k-best-sub").textContent =
+    money(s[best].adjusted_cost)+"  ·  "+(block.saves_pct[best]>0?"−":"+")+
+    Math.abs(block.saves_pct[best]).toFixed(1)+"% vs actual";
+  document.getElementById("k-save").textContent =
+    money(a.cost - s[best].adjusted_cost);
+  document.getElementById("k-save-sub").textContent =
+    "over "+block.days.length+" days ("+money((a.cost-s[best].adjusted_cost)/block.days.length)+"/day)";
+  document.getElementById("k-seed").textContent = block.start_soc_pct.toFixed(0)+"%";
+}
+
+/* ---------------- tooltip ---------------- */
+function tipRows(rows){
+  return rows.map(r => r.sep ? '<div class="sep"></div>' :
+    '<div class="tr">' + (r.c ? '<i style="background:'+r.c+'"></i>' : "") +
+    '<span class="n">'+r.n+'</span><span class="v">'+r.v+"</span></div>").join("");
+}
+function showTip(tip, wrap, px, py, title, rows){
+  tip.innerHTML = '<div class="tt">'+title+"</div>"+tipRows(rows);
+  tip.style.opacity = 1;
+  const w = wrap.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = px + 16; if (x + tw > w - 4) x = px - tw - 16; if (x < 4) x = 4;
+  let y = py - th - 12; if (y < 4) y = py + 18;
+  tip.style.left = x+"px"; tip.style.top = y+"px";
+}
+function vbPoint(svg, ev){
+  const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+  return { x:(ev.clientX-r.left)/r.width*vb.width, y:(ev.clientY-r.top)/r.height*vb.height,
+           px:ev.clientX-r.left, py:ev.clientY-r.top };
+}
+
+/* ================= HERO: cumulative cost + SoC, whole block ================= */
+const H = {W:1000, L:60, R:104, T:26, H1:230, GAP:46, H2:150};
+function cumul(tr){ let a=0; return tr.map(p => (a += (p.cost||0))); }
+
+function drawHero(){
+  const svg = document.getElementById("hero");
+  const wrap = document.getElementById("heroWrap"), tip = document.getElementById("heroTip");
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const {W,L,R,T,H1,GAP,H2} = H;
+  const iw = W-L-R, y1b = T+H1, y2t = y1b+GAP, y2b = y2t+H2;
+  const tr0 = block.traces.actual;
+  const t0 = tr0[0].ts, t1 = tr0[tr0.length-1].ts, span = Math.max(1, t1-t0);
+  const x = ts => L + (ts-t0)/span*iw;
+
+  const cc = {}, present = [];
+  SERIES.forEach(s => { const t = block.traces[s.key];
+    if (t && t.length){ cc[s.key] = cumul(t); present.push(s); } });
+  const maxCost = Math.max(...present.map(s => cc[s.key][cc[s.key].length-1]||0), 1);
+  const yTop = Math.ceil(maxCost/10)*10 || 10;
+  const yc = v => y1b - (v/yTop)*H1;
+  const ys = v => y2b - (v/100)*H2;
+
+  /* peak bands + midnight rules */
+  let inPeak=null;
+  tr0.forEach((p,i) => {
+    if (p.peak && inPeak===null) inPeak=p.ts;
+    if ((!p.peak||i===tr0.length-1) && inPeak!==null){
+      svg.appendChild(el("rect",{x:x(inPeak), y:T-6, width:Math.max(1,x(p.ts)-x(inPeak)),
+        height:(y2b-T)+6, fill:cvar("--peak")}));
+      inPeak=null;
+    }
+  });
+  let prevDay=null;
+  tr0.forEach(p => {
+    const d = new Date(p.ts*1000);
+    const key = d.toDateString();
+    if (prevDay && key!==prevDay){
+      svg.appendChild(el("line",{x1:x(p.ts), x2:x(p.ts), y1:T-6, y2:y2b,
+        stroke:cvar("--rule"), "stroke-width":1}));
+      svg.appendChild(el("text",{x:x(p.ts)+4, y:T+2, fill:cvar("--ink-3"), "font-size":10},
+        d.toLocaleDateString(undefined,{weekday:"short"})));
+    }
+    prevDay=key;
+  });
+
+  const stepC = yTop/4;
+  for (let i=0;i<=4;i++){ const v=i*stepC;
+    svg.appendChild(el("line",{class:"gridline", x1:L, x2:L+iw, y1:yc(v), y2:yc(v)}));
+    svg.appendChild(el("text",{x:L-10, y:yc(v)+3.5, "text-anchor":"end"}, "$"+v.toFixed(0)));
+  }
+  [0,50,100].forEach(v => {
+    svg.appendChild(el("line",{class:"gridline", x1:L, x2:L+iw, y1:ys(v), y2:ys(v)}));
+    svg.appendChild(el("text",{x:L-10, y:ys(v)+3.5, "text-anchor":"end"}, v+"%"));
+  });
+  const rf = D.policy.reserve_floor_pct;
+  svg.appendChild(el("line",{x1:L, x2:L+iw, y1:ys(rf), y2:ys(rf), stroke:cvar("--ink-3"),
+    "stroke-width":1, "stroke-dasharray":"2 4"}));
+  svg.appendChild(el("text",{x:L+iw+8, y:ys(rf)+3.5, fill:cvar("--ink-3"), "font-size":10}, rf+"% floor"));
+  svg.appendChild(el("text",{class:"axis-title", x:L-10, y:T-12, "text-anchor":"end"}, "BILL"));
+  svg.appendChild(el("text",{class:"axis-title", x:L-10, y:y2t-10, "text-anchor":"end"}, "SOC"));
+  svg.appendChild(el("line",{class:"axisline", x1:L, x2:L+iw, y1:y2b, y2:y2b}));
+  block.days.forEach(d => {
+    const ts = Math.floor(new Date(d+"T12:00:00").getTime()/1000);
+    if (ts>=t0 && ts<=t1)
+      svg.appendChild(el("text",{x:x(ts), y:y2b+18, "text-anchor":"middle"}, fmtDay(d)));
+  });
+
+  /* savings wedge: actual vs the winner */
+  const win = block.winner;
+  if (cc.actual && cc[win]){
+    const pts=[];
+    const ta=block.traces.actual, tw2=block.traces[win];
+    const n=Math.min(ta.length, tw2.length);
+    for(let i=0;i<n;i++) pts.push(x(ta[i].ts)+","+yc(cc.actual[i]));
+    for(let i=n-1;i>=0;i--) pts.push(x(tw2[i].ts)+","+yc(cc[win][i]));
+    svg.appendChild(el("polygon",{points:pts.join(" "), fill:cvar("--s-rule-soft")}));
+  }
+
+  const path=(tr,vals,scale)=>vals.map((v,i)=>(i?"L":"M")+x(tr[i].ts).toFixed(2)+" "+scale(v).toFixed(2)).join(" ");
+  present.forEach(s => {
+    const tr = block.traces[s.key];
+    svg.appendChild(el("path",{d:path(tr,cc[s.key],yc), fill:"none", stroke:cvar(s.css),
+      "stroke-width": s.ref?3:1.8, "stroke-linejoin":"round", "stroke-linecap":"round"}));
+    const socv = tr.map(p => p.soc_pct);
+    let d="", pen=false;
+    socv.forEach((v,i)=>{ if(v==null){pen=false;return;}
+      d += (pen?"L":"M")+x(tr[i].ts).toFixed(2)+" "+ys(v).toFixed(2)+" "; pen=true; });
+    svg.appendChild(el("path",{d, fill:"none", stroke:cvar(s.css),
+      "stroke-width": s.ref?2.6:1.5, "stroke-linejoin":"round"}));
+  });
+
+  const ends = present.map(s => ({s, v:cc[s.key][cc[s.key].length-1]}))
+                      .sort((a,b)=>yc(a.v)-yc(b.v));
+  ends.forEach((e,i)=>{ e.y = yc(e.v); if(i && e.y-ends[i-1].y<15) e.y = ends[i-1].y+15; });
+  ends.forEach(e => {
+    svg.appendChild(el("circle",{cx:L+iw, cy:yc(e.v), r:3.5, fill:cvar(e.s.css),
+      stroke:cvar("--panel"), "stroke-width":2}));
+    svg.appendChild(el("text",{class:"dl", x:L+iw+9, y:e.y+4, fill:cvar(e.s.css)},
+      e.s.label+" "+money(e.v)));
+  });
+
+  const cross = el("line",{x1:0,x2:0,y1:T-6,y2:y2b, stroke:cvar("--ink-3"),
+    "stroke-width":1, "stroke-dasharray":"3 3", opacity:0});
+  svg.appendChild(cross);
+  const dots = present.map(s => { const c=el("circle",{r:4, fill:cvar(s.css),
+    stroke:cvar("--panel"), "stroke-width":2, opacity:0}); svg.appendChild(c); return c; });
+  const hit = el("rect",{x:L, y:T-6, width:iw, height:y2b-T+6, fill:"transparent"});
+  svg.appendChild(hit);
+  hit.addEventListener("pointermove", ev => {
+    const p = vbPoint(svg, ev);
+    const want = t0 + (p.x-L)/iw*span;
+    let i=0, best=Infinity;
+    tr0.forEach((r,k)=>{ const dd=Math.abs(r.ts-want); if(dd<best){best=dd;i=k;} });
+    const cx = x(tr0[i].ts);
+    cross.setAttribute("x1",cx); cross.setAttribute("x2",cx); cross.setAttribute("opacity",1);
+    const rows=[];
+    present.forEach((s,k)=>{
+      const tr=block.traces[s.key], j=Math.min(i, tr.length-1);
+      dots[k].setAttribute("cx",x(tr[j].ts)); dots[k].setAttribute("cy",yc(cc[s.key][j]));
+      dots[k].setAttribute("opacity",1);
+      rows.push({c:cvar(s.css), n:s.label,
+        v:money(cc[s.key][j])+(tr[j].soc_pct!=null?"  ·  "+tr[j].soc_pct.toFixed(0)+"%":"")});
+    });
+    rows.push({sep:true});
+    rows.push({n:"Load", v:(tr0[i].load_w/1000).toFixed(2)+" kW"});
+    rows.push({n:"Solar", v:(tr0[i].solar_w/1000).toFixed(2)+" kW"});
+    const dd=new Date(tr0[i].ts*1000);
+    showTip(tip, wrap, p.px, p.py,
+      dd.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+" "+
+      dd.toTimeString().slice(0,5)+(tr0[i].peak?"  ·  PEAK":""), rows);
+  });
+  hit.addEventListener("pointerleave", ()=>{ cross.setAttribute("opacity",0);
+    dots.forEach(d=>d.setAttribute("opacity",0)); tip.style.opacity=0; });
+}
+
+/* ================= period bars ================= */
+function drawPeriods(){
+  const svg = document.getElementById("bars");
+  const wrap = document.getElementById("barsWrap"), tip = document.getElementById("barsTip");
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const buckets = block.periods[period];
+  const keys = Object.keys(buckets);
+  const W=1000, L=56, R=18, T=32, B=70, Hh=340;
+  const iw=W-L-R, ih=Hh-T-B, base=T+ih;
+  const present = SERIES.filter(s => keys.some(k => buckets[k].total[s.key]!=null));
+  const maxV = Math.max(...keys.flatMap(k => present.map(s => buckets[k].total[s.key]||0)), 1);
+  const top = Math.ceil(maxV/10)*10;
+  const y = v => base - (v/top)*ih;
+  const gw = iw/keys.length, bw = Math.min(26,(gw-24)/present.length);
+
+  for (let i=0;i<=4;i++){ const v=top*i/4;
+    svg.appendChild(el("line",{class:"gridline", x1:L, x2:L+iw, y1:y(v), y2:y(v)}));
+    svg.appendChild(el("text",{x:L-10, y:y(v)+3.5, "text-anchor":"end"}, "$"+v.toFixed(0)));
+  }
+  svg.appendChild(el("line",{class:"axisline", x1:L, x2:L+iw, y1:base, y2:base}));
+  svg.appendChild(el("text",{x:L, y:T-13, fill:cvar("--ink-3"), "font-size":10.5},
+    "full bill incl. fixed charges · ACTUAL is the measured meter, the rest are simulated"));
+
+  keys.forEach((k,gi)=>{
+    const gx = L+gi*gw+gw/2, total = bw*present.length + 2*(present.length-1);
+    present.forEach((s,si)=>{
+      const v = buckets[k].total[s.key]; if (v==null) return;
+      const bx = gx-total/2+si*(bw+2);
+      const r = el("rect",{x:bx, y:y(v), width:bw, height:Math.max(1,base-y(v)),
+        fill:cvar(s.css), rx:4, ry:4, opacity:s.ref?1:0.92});
+      r.style.cursor="crosshair";
+      r.addEventListener("pointerenter", ev=>{
+        const p=vbPoint(svg,ev), b=buckets[k];
+        showTip(tip,wrap,p.px,p.py, k+"  ("+b.n_days+" day"+(b.n_days>1?"s":"")+")",
+          [...present.map(q=>({c:cvar(q.css), n:q.label, v:money(b.total[q.key])})),
+           {sep:true},
+           {n:"energy ("+s.label+")", v:money(b.energy[s.key])},
+           {n:"fixed charges", v:money(b.fixed)},
+           {n:"program credit", v:money(-b.monthly_credit)}]);
+      });
+      r.addEventListener("pointerleave", ()=>tip.style.opacity=0);
+      svg.appendChild(r);
+    });
+    const lbl = period==="billing_month" ? k.split("..")[0]+" →" :
+                period==="week" ? "wk of "+fmtDay(k) : fmtDay(k);
+    svg.appendChild(el("text",{x:gx, y:base+20, "text-anchor":"middle"}, lbl));
+    const a=buckets[k].total.actual, w=Math.min(...present.filter(s=>!s.ref)
+      .map(s=>buckets[k].total[s.key]).filter(v=>v!=null));
+    if (a!=null && isFinite(w))
+      svg.appendChild(el("text",{x:gx, y:base+37, "text-anchor":"middle",
+        fill:cvar(a-w>0?"--s-rule":"--s-plan"), "font-size":11, "font-weight":600},
+        (a-w>0?"−":"+")+"$"+Math.abs(a-w).toFixed(2)));
+  });
+  svg.appendChild(el("text",{class:"axis-title", x:L-10, y:T-13, "text-anchor":"end"}, "BILL"));
+}
+
+/* ================= table ================= */
+function drawTable(){
+  const tb = document.querySelector("#dayTable tbody");
+  tb.innerHTML = "";
+  const buckets = block.periods[period];
+  const present = SERIES.filter(s => Object.keys(buckets).some(k=>buckets[k].total[s.key]!=null));
+  document.querySelector("#dayTable thead").innerHTML =
+    "<tr><th>Period</th><th>Days</th>"+present.map(s=>"<th>"+s.label+"</th>").join("")+
+    "<th>Best saves</th></tr>";
+  Object.keys(buckets).forEach(k=>{
+    const b=buckets[k];
+    const a=b.total.actual;
+    const w=Math.min(...present.filter(s=>!s.ref).map(s=>b.total[s.key]).filter(v=>v!=null));
+    tb.insertAdjacentHTML("beforeend","<tr><td>"+k+"</td><td>"+b.n_days+"</td>"+
+      present.map(s=>"<td>"+(b.total[s.key]!=null?money(b.total[s.key]):"—")+"</td>").join("")+
+      '<td><span class="'+(a-w>0?"win":"lose")+'">'+money(a-w)+"</span></td></tr>");
+  });
+}
+
+/* ---------------- controls ---------------- */
+const blockTabs = document.getElementById("blocktabs");
+D.blocks.forEach(b=>{
+  const btn=document.createElement("button");
+  btn.className="tab"; btn.type="button"; btn.role="tab";
+  btn.textContent = b.days.length>1 ? fmtDay(b.from)+" – "+fmtDay(b.to) : fmtDay(b.from);
+  btn.setAttribute("aria-selected", String(b===block));
+  btn.addEventListener("click", ()=>{ block=b;
+    [...blockTabs.children].forEach(c=>c.setAttribute("aria-selected", String(c===btn)));
+    drawAll(); });
+  blockTabs.appendChild(btn);
+});
+document.querySelectorAll("#periodtabs .tab").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    period = btn.dataset.period;
+    document.querySelectorAll("#periodtabs .tab").forEach(c=>
+      c.setAttribute("aria-selected", String(c===btn)));
+    drawPeriods(); drawTable();
+  });
+});
+
+/* ================= hourly logger reliability ================= */
+function drawHours(){
+  const svg=document.getElementById("hrs");
+  const wrap=document.getElementById("hrWrap"), tip=document.getElementById("hrsTip");
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const W=1000,L=52,R=18,T=26,B=52,Hh=300;
+  const iw=W-L-R, ih=Hh-T-B, base=T+ih, bw=iw/24;
+  const Y=f=>base-f*ih;
+  svg.appendChild(el("rect",{x:L+PEAK_H[0]*bw,y:T,width:(PEAK_H[1]-PEAK_H[0])*bw,height:ih,fill:cvar("--peak")}));
+  svg.appendChild(el("text",{x:L+(PEAK_H[0]+PEAK_H[1])/2*bw,y:T+15,"text-anchor":"middle",
+    fill:cvar("--peak-line"),"font-size":10.5,"letter-spacing":"0.1em"},"PEAK"));
+  [0,0.25,0.5,0.75,1].forEach(f=>{
+    svg.appendChild(el("line",{class:"gridline",x1:L,x2:L+iw,y1:Y(f),y2:Y(f)}));
+    svg.appendChild(el("text",{x:L-10,y:Y(f)+3.5,"text-anchor":"end"},Math.round(f*100)+"%"));
+  });
+  D.hourly_ok.forEach(h=>{
+    const poor=h.frac<0.6;
+    const r=el("rect",{x:L+h.hour*bw+2,y:Y(h.frac),width:bw-4,
+      height:Math.max(1,base-Y(h.frac)),fill:cvar(poor?"--crit":"--s-self"),rx:4,ry:4,opacity:0.9});
+    r.style.cursor="crosshair";
+    r.addEventListener("pointerenter",ev=>{const p=vbPoint(svg,ev);
+      showTip(tip,wrap,p.px,p.py,String(h.hour).padStart(2,"0")+":00",
+        [{n:"Success rate",v:Math.round(h.frac*100)+"%"},{n:"Samples",v:h.ok+" of "+h.n},
+         {n:"Window",v:(h.hour>=PEAK_H[0]&&h.hour<PEAK_H[1])?"on-peak":"off-peak"}]);});
+    r.addEventListener("pointerleave",()=>tip.style.opacity=0);
+    svg.appendChild(r);
+  });
+  for(let h=0;h<24;h+=3)
+    svg.appendChild(el("text",{x:L+h*bw+bw/2,y:base+18,"text-anchor":"middle"},String(h).padStart(2,"0")));
+  svg.appendChild(el("text",{class:"axis-title",x:L+iw/2,y:base+40,"text-anchor":"middle"},"HOUR OF DAY"));
+  svg.appendChild(el("text",{class:"axis-title",x:L-10,y:T-11,"text-anchor":"end"},"OK"));
+}
+
+function drawAll(){ refreshHeader(); drawHero(); drawPeriods(); drawTable(); drawHours(); }
+drawAll();
+if (window.matchMedia){
+  const mq=window.matchMedia("(prefers-color-scheme: dark)");
+  (mq.addEventListener?mq.addEventListener.bind(mq,"change"):mq.addListener.bind(mq))(drawAll);
+}
+new MutationObserver(drawAll).observe(document.documentElement,
+  {attributes:true, attributeFilter:["data-theme"]});
+})();
+</script>

@@ -1,0 +1,27 @@
+[Unit]
+Description=solar-follower read-only logger (local UDP status -> SQLite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+# --fast-interval 15 inside the peak window: the unit re-reads its schedule about every
+# 15 s, and HVAC pre-positioning has to catch a compressor start early in a cycle of
+# roughly nine minutes. At a flat 60 s it could be a minute late. The window itself comes
+# from the rate plan (--rate), so the logger and the controller cannot disagree about when
+# the peak is. Configuration snapshots stay hourly regardless of the fast loop.
+ExecStart=/usr/bin/python3 -m solar_follower.logger.battery --db __DB__ --interval 60 --fast-interval 15 --rate __REPO__/config/rateplan.json --config-every 60
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__
+
+[Install]
+WantedBy=multi-user.target

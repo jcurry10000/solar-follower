@@ -1,0 +1,20 @@
+{
+  "safety_soc_pct": 10.0,
+  "reserve_floor_pct": 30.0,
+  "peak_target_floor_pct": 30.0,
+  "grid_charge_emergency_pct": 15.0,
+  "peak_grid_charge_tracks_safety": false,
+  "low_alarm_pct": 20.0,
+  "full_target_pct": 95.0,
+  "solar_only_recharge": true,
+  "prepeak_topup_enabled": true,
+  "battery_capacity_kwh": 20.0,
+  "charge_power_kw": 6.5,
+  "charge_derate": 0.8,
+  "prepeak_margin_frac": 0.15,
+  "load_forecast_uplift_z": 0.88,
+  "hvac_grid_assist_pct": 5.0,
+  "solar_low_kwh": 10.0,
+  "solar_low_floor_bump_pct": 10.0,
+  "_comment": "Policy values used by the tests. They are the same as config/policy.example.json."
+}

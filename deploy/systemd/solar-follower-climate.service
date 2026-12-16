@@ -1,0 +1,24 @@
+[Unit]
+Description=solar-follower occupancy climate controller (SHADOW by default: logs decisions, no thermostat writes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+# Shadow mode (no --live) never writes to the thermostat. Add --live only after the logged
+# evidence and your own comfort-band tuning justify it; see solar_follower/climate/controller.py.
+ExecStart=/usr/bin/python3 -m solar_follower.climate.controller --db __DB__ --climate-policy __REPO__/config/climate_policy.json --rate __REPO__/config/rateplan.json --ecobee-token __DATA__/ecobee_token.json --interval 300
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__
+
+[Install]
+WantedBy=multi-user.target

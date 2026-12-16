@@ -1,0 +1,94 @@
+{
+  "_comment": "Made-up time-of-use tariff for the tests. Not a real utility plan.",
+  "name": "EXAMPLE-TOU",
+  "currency": "USD",
+  "timezone": "UTC",
+  "fixed_daily": 0.3,
+  "nbc_per_kwh": 0.02,
+  "tax_frac": 0.08,
+  "monthly_credit": 0.0,
+  "nem": {
+    "version": "net_billing",
+    "name": "example export credit"
+  },
+  "export_credit_blended": 0.05,
+  "seasons": [
+    {
+      "name": "summer",
+      "from": "05-01",
+      "to": "10-31",
+      "windows": [
+        {
+          "start_h": 17,
+          "end_h": 20,
+          "days": "weekday",
+          "price": 0.5,
+          "label": "on-peak",
+          "peak": true,
+          "export_price": 0.05
+        },
+        {
+          "start_h": 0,
+          "end_h": 17,
+          "days": "weekday",
+          "price": 0.2,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.05
+        },
+        {
+          "start_h": 20,
+          "end_h": 24,
+          "days": "weekday",
+          "price": 0.2,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.05
+        },
+        {
+          "start_h": 0,
+          "end_h": 24,
+          "days": "weekend",
+          "price": 0.2,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.05
+        }
+      ]
+    },
+    {
+      "name": "winter",
+      "from": "11-01",
+      "to": "04-30",
+      "windows": [
+        {
+          "start_h": 17,
+          "end_h": 20,
+          "days": "all",
+          "price": 0.3,
+          "label": "on-peak",
+          "peak": true,
+          "export_price": 0.04
+        },
+        {
+          "start_h": 0,
+          "end_h": 17,
+          "days": "all",
+          "price": 0.15,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.04
+        },
+        {
+          "start_h": 20,
+          "end_h": 24,
+          "days": "all",
+          "price": 0.15,
+          "label": "off-peak",
+          "peak": false,
+          "export_price": 0.04
+        }
+      ]
+    }
+  ]
+}

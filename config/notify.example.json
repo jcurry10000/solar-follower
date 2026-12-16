@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to config/notify.json (gitignored -- not committed) and pick your own topic. ntfy.sh is a no-account, no-signup pub/sub push service: the topic name IS the address, so make it long/random so it's not guessable -- that's the whole privacy model, there's no auth layer under it. Fine for a temporary/experimental digest.",
+  "ntfy_topic": "pomcube-<replace-with-your-own-random-string>",
+  "ntfy_server": "https://ntfy.sh",
+  "_subscribe": "Install the ntfy app (iOS/Android) and subscribe to your topic, or just open https://ntfy.sh/<your-topic> in a browser, or `curl -s https://ntfy.sh/<your-topic>/json` to poll it."
+}

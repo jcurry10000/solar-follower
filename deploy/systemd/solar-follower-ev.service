@@ -1,0 +1,24 @@
+[Unit]
+Description=solar-follower EV charger controller (SHADOW by default: logs charger state and decisions, no charger writes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+# Add --live to ExecStart (sudo systemctl edit solar-follower-ev) only after the data-point map in
+# config/ev.json matches your charger.
+ExecStart=__REPO__/.venv/bin/python -m solar_follower.ev.controller --db __DB__ --state __DATA__/ev_state.json --rate __REPO__/config/rateplan.json --config __REPO__/config/ev.json --interval 30
+Restart=always
+RestartSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__DATA__
+
+[Install]
+WantedBy=multi-user.target

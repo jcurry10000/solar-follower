@@ -1,0 +1,18 @@
+[Unit]
+Description=Pomcube Apple HomeKit bridge (slim set: Battery %, Fill Now, Fill Off-Peak, Time Remaining)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONPATH=__REPO__/src
+Environment=SOLAR_FOLLOWER_DATA_DIR=__DATA__
+Environment=SOLAR_FOLLOWER_DB=__DB__
+ExecStart=__REPO__/.venv/bin/python homekit/pomcube_homekit.py --config config/policy.json --telemetry config/telemetry.json --state __DATA__/bridge_state.json
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
